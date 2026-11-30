@@ -104,6 +104,7 @@ sub expire_cookie {
 					 -value   => '',
 					 -expires => '-1d',
 					 -httponly => 1,
+					 -secure   => 1,
 					 -samesite => 'Lax' );
 
 }
@@ -152,6 +153,7 @@ sub init_session_id {
 					     -value   => $session_id,
 					     -expires => '+2d',
 					     -httponly => 1,
+					     -secure   => 1,
 					     -samesite => 'Lax' );
       return $session_id;
     }
