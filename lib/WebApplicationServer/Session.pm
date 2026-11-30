@@ -102,7 +102,9 @@ sub expire_cookie {
   # create new cookie
   $self->{'_cookie'} = CGI::Cookie->new( -name    => 'WebSession',
 					 -value   => '',
-					 -expires => '-1d' );
+					 -expires => '-1d',
+					 -httponly => 1,
+					 -samesite => 'Lax' );
 
 }
 
@@ -148,7 +150,9 @@ sub init_session_id {
     if (defined $session_id) {
       $self->{'_cookie'} = CGI::Cookie->new( -name    => 'WebSession',
 					     -value   => $session_id,
-					     -expires => '+2d' );
+					     -expires => '+2d',
+					     -httponly => 1,
+					     -samesite => 'Lax' );
       return $session_id;
     }
     else {
